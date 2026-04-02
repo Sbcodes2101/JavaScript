@@ -57,3 +57,59 @@ getData("https://randomuser.me/api/", function(result){
     console.log(result.results[0].gender, result.results[0].email, result.results[0].name)
 })
 
+// async/await - 
+
+async function abcd(){
+    let a = await fetch(`https://randomuser.me/api/`);
+    a= await a.json();
+    console.log(a);
+}
+
+// callbacks vs promises vs async/await
+// callback
+
+function dataFetcher(url,callback){
+    fetch(url).then(raw=>raw.json())
+    .then(result =>{
+        callback(result);
+    })
+}
+
+dataFetcher("https://randomuser.me/api",function(result){
+console.log(result);
+})
+
+// 
+function dataFetcher(url){
+    const parchi =new Promise((resolve,reject)=>{
+    fetch(url)
+    .then(raw=>raw.json())
+    .then(res=>{
+        resolve(res);
+    })
+    .catch(()=>{
+        reject();
+    })
+    return parchi;
+})
+}
+
+dataFetcher("https://randomuser.me/api")
+.then((res)=>{
+    console.log(res)
+}
+)
+
+// async/await
+async function dataFetcher(url){
+    let data = await fetch(url);
+    let result = await data.json();
+    return result;
+}
+
+async()=>{
+    const data = await dataFetcher(`https://randomuser.me/api`);
+    console.log(data)
+}
+
+
